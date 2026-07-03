@@ -2,20 +2,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --fondo: #f4f2f8;
+  --fondo: #f1f5f8;
   --tarjeta: #ffffff;
-  --tarjeta-hover: #fbeaf3;
-  --borde: #e6dcee;
-  --texto: #1e1a2a;
-  --texto-suave: #6b6480;
-  --neon: #ff2e88;
-  --neon-hover: #ff4d9b;
-  --neon-suave: #ffe0ee;
-  --cian: #00c8d6;
+  --tarjeta-hover: #e7f6fb;
+  --borde: #dbe6ee;
+  --texto: #1a222a;
+  --texto-suave: #64707e;
+  --neon: #009ac7;
+  --neon-hover: #00b1e3;
+  --neon-suave: #d9f2fa;
+  --ambar: #e8991c;
   --rojo: #c0392b;
   --amarillo: #b07c10;
   --radio: 10px;
-  --glow: 0 0 8px rgba(255, 46, 136, 0.35), 0 0 16px rgba(255, 46, 136, 0.18);
+  --glow: 0 0 8px rgba(0, 154, 199, 0.35), 0 0 16px rgba(0, 154, 199, 0.18);
 }
 
 * { box-sizing: border-box; }
@@ -23,8 +23,8 @@
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 15% 5%, rgba(255, 46, 136, 0.06), transparent 40%),
-    radial-gradient(circle at 90% 100%, rgba(0, 200, 214, 0.05), transparent 45%),
+    radial-gradient(circle at 15% 5%, rgba(0, 154, 199, 0.06), transparent 40%),
+    radial-gradient(circle at 90% 100%, rgba(232, 153, 28, 0.05), transparent 45%),
     var(--fondo);
   color: var(--texto);
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -40,9 +40,9 @@ header {
   gap: 18px;
   flex-wrap: wrap;
   padding: 14px 24px;
-  background: linear-gradient(180deg, #ffffff 0%, #fdf5f9 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9fc 100%);
   border-bottom: 2px solid var(--neon);
-  box-shadow: 0 2px 12px rgba(255, 46, 136, 0.14), var(--glow);
+  box-shadow: 0 2px 12px rgba(0, 154, 199, 0.14), var(--glow);
   overflow: hidden;
 }
 
@@ -70,7 +70,7 @@ header::before {
   color: var(--neon);
   white-space: nowrap;
   letter-spacing: 0.02em;
-  text-shadow: 0 0 6px rgba(255, 46, 136, 0.35);
+  text-shadow: 0 0 6px rgba(0, 154, 199, 0.35);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -80,10 +80,10 @@ header::before {
 .marca-kanji {
   font-family: "Rajdhani", sans-serif;
   font-size: 1.15rem;
-  color: var(--cian);
-  opacity: 0.85;
-  text-shadow: 0 0 6px rgba(0, 200, 214, 0.4);
-  border-left: 2px solid var(--cian);
+  color: var(--ambar);
+  opacity: 0.9;
+  text-shadow: 0 0 6px rgba(232, 153, 28, 0.4);
+  border-left: 2px solid var(--ambar);
   padding-left: 8px;
   letter-spacing: 0.05em;
 }
@@ -112,7 +112,7 @@ nav a.activo {
   border-color: var(--neon);
   color: var(--neon);
   font-weight: 600;
-  box-shadow: 0 0 6px rgba(255, 46, 136, 0.25);
+  box-shadow: 0 0 6px rgba(0, 154, 199, 0.25);
 }
 
 /* ===== Contenido ===== */
@@ -160,11 +160,11 @@ h2 {
 /* mantengo la clase boton-morado por compatibilidad, ahora es neón */
 .boton-morado, .boton-neon {
   background: var(--neon);
-  box-shadow: 0 0 10px rgba(255, 46, 136, 0.35);
+  box-shadow: 0 0 10px rgba(0, 154, 199, 0.35);
 }
 .boton-morado:hover, .boton-neon:hover {
   background: var(--neon-hover);
-  box-shadow: 0 0 14px rgba(255, 46, 136, 0.55);
+  box-shadow: 0 0 14px rgba(0, 154, 199, 0.55);
   filter: none;
 }
 
@@ -190,7 +190,7 @@ input[type="month"], select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--neon);
-  box-shadow: 0 0 0 3px var(--neon-suave), 0 0 8px rgba(255, 46, 136, 0.25);
+  box-shadow: 0 0 0 3px var(--neon-suave), 0 0 8px rgba(0, 154, 199, 0.25);
 }
 
 label { display: block; margin: 12px 0 6px; color: var(--texto-suave); font-size: 0.95rem; }
@@ -244,7 +244,7 @@ td input[type="number"], td input[type="text"] {
   overflow-y: auto;
   z-index: 50;
   display: none;
-  box-shadow: 0 8px 24px rgba(60, 40, 120, 0.18), 0 0 12px rgba(255, 46, 136, 0.1);
+  box-shadow: 0 8px 24px rgba(60, 40, 120, 0.18), 0 0 12px rgba(0, 154, 199, 0.1);
 }
 
 .sugerencias.visible { display: block; }
@@ -258,7 +258,7 @@ td input[type="number"], td input[type="text"] {
 }
 
 .sugerencia:hover, .sugerencia.resaltada { background: var(--neon); color: #fff; }
-.sugerencia:hover .suave, .sugerencia.resaltada .suave { color: #ffe0ee; }
+.sugerencia:hover .suave, .sugerencia.resaltada .suave { color: #d9f2fa; }
 
 /* ===== POS ===== */
 .pos-total {
@@ -267,7 +267,7 @@ td input[type="number"], td input[type="text"] {
   font-weight: 700;
   text-align: right;
   color: var(--neon);
-  text-shadow: 0 0 12px rgba(255, 46, 136, 0.35);
+  text-shadow: 0 0 12px rgba(0, 154, 199, 0.35);
   letter-spacing: 0.02em;
 }
 
@@ -307,7 +307,7 @@ td input[type="number"], td input[type="text"] {
   max-height: 90vh;
   overflow-y: auto;
   border: 1px solid var(--borde);
-  box-shadow: 0 12px 40px rgba(30, 26, 42, 0.3), 0 0 20px rgba(255, 46, 136, 0.15);
+  box-shadow: 0 12px 40px rgba(30, 26, 42, 0.3), 0 0 20px rgba(0, 154, 199, 0.15);
 }
 
 .modal h2 { margin-top: 0; }
@@ -336,14 +336,14 @@ td input[type="number"], td input[type="text"] {
   border-color: var(--neon);
   background: var(--neon-suave);
   color: var(--neon);
-  box-shadow: 0 0 10px rgba(255, 46, 136, 0.25);
+  box-shadow: 0 0 10px rgba(0, 154, 199, 0.25);
 }
 
 .dato-grande {
   font-family: "Rajdhani", sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
-  text-shadow: 0 0 10px rgba(255, 46, 136, 0.3);
+  text-shadow: 0 0 10px rgba(0, 154, 199, 0.3);
 }
 
 .caja-cliente {
@@ -351,7 +351,7 @@ td input[type="number"], td input[type="text"] {
   padding: 12px;
   background: var(--neon-suave);
   border-radius: 10px;
-  border: 1px solid rgba(255, 46, 136, 0.2);
+  border: 1px solid rgba(0, 154, 199, 0.2);
 }
 
 /* ===== Ticket ===== */
@@ -363,7 +363,7 @@ td input[type="number"], td input[type="text"] {
   font-size: 1.7rem;
   font-weight: 700;
   color: var(--neon);
-  text-shadow: 0 0 10px rgba(255, 46, 136, 0.3);
+  text-shadow: 0 0 10px rgba(0, 154, 199, 0.3);
 }
 
 /* ===== Mensajes flotantes ===== */
@@ -386,7 +386,7 @@ td input[type="number"], td input[type="text"] {
   border-radius: 30px;
   font-size: 1.05rem;
   font-weight: 600;
-  box-shadow: 0 4px 20px rgba(255, 46, 136, 0.45);
+  box-shadow: 0 4px 20px rgba(0, 154, 199, 0.45);
 }
 
 .aviso.error { background: var(--rojo); box-shadow: 0 4px 20px rgba(192, 57, 43, 0.4); }
