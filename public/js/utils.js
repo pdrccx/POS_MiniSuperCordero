@@ -59,11 +59,12 @@ function confirmar(texto, textoBoton = 'Sí, continuar') {
 
 // ----- Encabezado compartido -----
 function pintarEncabezado(paginaActiva) {
-  const turno = localStorage.getItem('turno') || 'Mamá';
-
   const header = document.createElement('header');
   header.innerHTML = `
-    <div class="marca">Mini Super Cordero</div>
+    <div class="marca">
+      <span class="marca-kanji" aria-hidden="true">超市</span>
+      Mini Super Cordero
+    </div>
     <nav>
       <a href="/" data-pag="pos">Punto de Venta</a>
       <a href="/deudores.html" data-pag="deudores">Deudores</a>
@@ -72,29 +73,11 @@ function pintarEncabezado(paginaActiva) {
       <a href="/graficas.html" data-pag="graficas">Gráficas</a>
       <a href="/productos.html" data-pag="productos">Productos</a>
       <button id="btn-respaldo">Guardar copia</button>
-    </nav>
-    <div class="turno">
-      <span>Atiende:</span>
-      <button data-turno="Mamá">Mamá</button>
-      <button data-turno="Hermana">Hermana</button>
-    </div>`;
+    </nav>`;
   document.body.prepend(header);
 
   const activo = header.querySelector(`[data-pag="${paginaActiva}"]`);
   if (activo) activo.classList.add('activo');
-
-  const botonesTurno = $$('[data-turno]', header);
-  const marcarTurno = (nombre) => {
-    botonesTurno.forEach((b) => b.classList.toggle('activo', b.dataset.turno === nombre));
-  };
-  marcarTurno(turno);
-  botonesTurno.forEach((b) => {
-    b.onclick = () => {
-      localStorage.setItem('turno', b.dataset.turno);
-      marcarTurno(b.dataset.turno);
-      aviso(`Ahora atiende: ${b.dataset.turno}`);
-    };
-  });
 
   $('#btn-respaldo', header).onclick = () => {
     const enlace = document.createElement('a');
@@ -108,7 +91,7 @@ function pintarEncabezado(paginaActiva) {
 }
 
 function turnoActual() {
-  return localStorage.getItem('turno') || 'Mamá';
+  return null;
 }
 
 function fechaBonita(fechaSql) {

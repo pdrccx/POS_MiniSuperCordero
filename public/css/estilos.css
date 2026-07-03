@@ -1,49 +1,94 @@
-/* ===== Mini Super Cordero — tema claro con morado ===== */
+/* ===== Mini Super Cordero — claro con acentos neón retro ===== */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
 :root {
-  --fondo: #f6f4fb;
+  --fondo: #f4f2f8;
   --tarjeta: #ffffff;
-  --tarjeta-hover: #f1edfa;
-  --borde: #ddd6ee;
-  --texto: #2b2438;
-  --texto-suave: #7a7390;
-  --morado: #6d28d9;
-  --morado-hover: #7c3aed;
-  --morado-suave: #ede9fe;
+  --tarjeta-hover: #fbeaf3;
+  --borde: #e6dcee;
+  --texto: #1e1a2a;
+  --texto-suave: #6b6480;
+  --neon: #ff2e88;
+  --neon-hover: #ff4d9b;
+  --neon-suave: #ffe0ee;
+  --cian: #00c8d6;
   --rojo: #c0392b;
   --amarillo: #b07c10;
   --radio: 10px;
+  --glow: 0 0 8px rgba(255, 46, 136, 0.35), 0 0 16px rgba(255, 46, 136, 0.18);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--fondo);
+  background:
+    radial-gradient(circle at 15% 5%, rgba(255, 46, 136, 0.06), transparent 40%),
+    radial-gradient(circle at 90% 100%, rgba(0, 200, 214, 0.05), transparent 45%),
+    var(--fondo);
   color: var(--texto);
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 17px;
+  min-height: 100vh;
 }
 
 /* ===== Encabezado ===== */
 header {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
-  padding: 12px 22px;
-  background: var(--tarjeta);
-  border-bottom: 3px solid var(--morado);
-  box-shadow: 0 1px 6px rgba(60, 40, 120, 0.08);
+  padding: 14px 24px;
+  background: linear-gradient(180deg, #ffffff 0%, #fdf5f9 100%);
+  border-bottom: 2px solid var(--neon);
+  box-shadow: 0 2px 12px rgba(255, 46, 136, 0.14), var(--glow);
+  overflow: hidden;
 }
 
-.marca {
-  font-size: 1.35rem;
+/* kanji decorativo grande al fondo del header */
+header::before {
+  content: "夜市 · 猫";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 4.5rem;
   font-weight: 700;
-  color: var(--morado);
+  color: var(--neon);
+  opacity: 0.05;
+  letter-spacing: 0.1em;
+  pointer-events: none;
   white-space: nowrap;
 }
 
-nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.marca {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 6px rgba(255, 46, 136, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+}
+
+.marca-kanji {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.15rem;
+  color: var(--cian);
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(0, 200, 214, 0.4);
+  border-left: 2px solid var(--cian);
+  padding-left: 8px;
+  letter-spacing: 0.05em;
+}
+
+nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; z-index: 1; }
 
 nav a, nav button {
   display: inline-block;
@@ -56,42 +101,34 @@ nav a, nav button {
   font-size: 0.95rem;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.15s ease;
 }
 
-nav a:hover, nav button:hover { background: var(--tarjeta-hover); }
-nav a.activo { border-color: var(--morado); color: var(--morado); font-weight: 600; }
-
-.turno {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  color: var(--texto-suave);
+nav a:hover, nav button:hover {
+  background: var(--tarjeta-hover);
+  color: var(--neon);
 }
-
-.turno button {
-  padding: 7px 14px;
-  border-radius: 20px;
-  border: 1px solid var(--borde);
-  background: transparent;
-  color: var(--texto-suave);
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.9rem;
-}
-
-.turno button.activo {
-  background: var(--morado);
-  border-color: var(--morado);
-  color: #fff;
+nav a.activo {
+  border-color: var(--neon);
+  color: var(--neon);
   font-weight: 600;
+  box-shadow: 0 0 6px rgba(255, 46, 136, 0.25);
 }
 
 /* ===== Contenido ===== */
 main { padding: 22px; max-width: 1100px; margin: 0 auto; }
 
-h1 { font-size: 1.5rem; margin: 0 0 18px; }
-h2 { font-size: 1.2rem; }
+h1 {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.7rem;
+  margin: 0 0 18px;
+  letter-spacing: 0.02em;
+}
+h2 {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
 
 .tarjeta {
   background: var(--tarjeta);
@@ -99,7 +136,7 @@ h2 { font-size: 1.2rem; }
   border-radius: var(--radio);
   padding: 18px;
   margin-bottom: 18px;
-  box-shadow: 0 1px 4px rgba(60, 40, 120, 0.06);
+  box-shadow: 0 2px 8px rgba(60, 40, 120, 0.06);
 }
 
 /* ===== Botones ===== */
@@ -114,20 +151,31 @@ h2 { font-size: 1.2rem; }
   font-family: inherit;
   color: #fff;
   background: #8a849c;
+  transition: all 0.15s ease;
 }
 
 .boton:hover { filter: brightness(1.08); }
 .boton:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.boton-morado { background: var(--morado); }
-.boton-morado:hover { background: var(--morado-hover); filter: none; }
+/* mantengo la clase boton-morado por compatibilidad, ahora es neón */
+.boton-morado, .boton-neon {
+  background: var(--neon);
+  box-shadow: 0 0 10px rgba(255, 46, 136, 0.35);
+}
+.boton-morado:hover, .boton-neon:hover {
+  background: var(--neon-hover);
+  box-shadow: 0 0 14px rgba(255, 46, 136, 0.55);
+  filter: none;
+}
+
 .boton-gris { background: #8a849c; }
 .boton-rojo { background: var(--rojo); }
 .boton-grande { padding: 18px 32px; font-size: 1.25rem; }
 .boton-chico { padding: 8px 14px; font-size: 0.9rem; font-weight: 500; }
 
 /* ===== Campos ===== */
-input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select, textarea {
+input[type="text"], input[type="number"], input[type="date"], input[type="tel"],
+input[type="month"], select, textarea {
   background: #fff;
   color: var(--texto);
   border: 1.5px solid var(--borde);
@@ -136,12 +184,13 @@ input[type="text"], input[type="number"], input[type="date"], input[type="tel"],
   font-size: 1.05rem;
   font-family: inherit;
   width: 100%;
+  transition: all 0.15s ease;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--morado);
-  box-shadow: 0 0 0 3px var(--morado-suave);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px var(--neon-suave), 0 0 8px rgba(255, 46, 136, 0.25);
 }
 
 label { display: block; margin: 12px 0 6px; color: var(--texto-suave); font-size: 0.95rem; }
@@ -153,15 +202,17 @@ th {
   text-align: left;
   padding: 10px 12px;
   color: var(--texto-suave);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   border-bottom: 2px solid var(--borde);
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 600;
 }
 
 td { padding: 12px; border-bottom: 1px solid #ece8f5; }
 
-tr.seleccionada td { background: var(--morado-suave); }
+tr.seleccionada td { background: var(--neon-suave); }
 tbody tr { cursor: default; }
 
 td input[type="number"], td input[type="text"] {
@@ -174,7 +225,7 @@ td input[type="number"], td input[type="text"] {
 .derecha { text-align: right; }
 .centrado { text-align: center; }
 .suave { color: var(--texto-suave); }
-.morado { color: var(--morado); }
+.morado, .neon { color: var(--neon); }
 .rojo { color: var(--rojo); }
 
 /* ===== Buscador con sugerencias ===== */
@@ -193,7 +244,7 @@ td input[type="number"], td input[type="text"] {
   overflow-y: auto;
   z-index: 50;
   display: none;
-  box-shadow: 0 6px 18px rgba(60, 40, 120, 0.15);
+  box-shadow: 0 8px 24px rgba(60, 40, 120, 0.18), 0 0 12px rgba(255, 46, 136, 0.1);
 }
 
 .sugerencias.visible { display: block; }
@@ -206,18 +257,29 @@ td input[type="number"], td input[type="text"] {
   gap: 10px;
 }
 
-.sugerencia:hover, .sugerencia.resaltada { background: var(--morado); color: #fff; }
-.sugerencia:hover .suave, .sugerencia.resaltada .suave { color: #e6dcfb; }
+.sugerencia:hover, .sugerencia.resaltada { background: var(--neon); color: #fff; }
+.sugerencia:hover .suave, .sugerencia.resaltada .suave { color: #ffe0ee; }
 
 /* ===== POS ===== */
 .pos-total {
-  font-size: 3rem;
-  font-weight: 800;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 3.2rem;
+  font-weight: 700;
   text-align: right;
-  color: var(--morado);
+  color: var(--neon);
+  text-shadow: 0 0 12px rgba(255, 46, 136, 0.35);
+  letter-spacing: 0.02em;
 }
 
-.pos-total .etiqueta { font-size: 1rem; color: var(--texto-suave); font-weight: 400; display: block; }
+.pos-total .etiqueta {
+  font-size: 1rem;
+  color: var(--texto-suave);
+  font-weight: 400;
+  display: block;
+  text-shadow: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
 
 .pos-acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 
@@ -225,12 +287,13 @@ td input[type="number"], td input[type="text"] {
 .modal-fondo {
   position: fixed;
   inset: 0;
-  background: rgba(43, 36, 56, 0.55);
+  background: rgba(30, 26, 42, 0.6);
   display: none;
   align-items: center;
   justify-content: center;
   z-index: 100;
   padding: 16px;
+  backdrop-filter: blur(2px);
 }
 
 .modal-fondo.visible { display: flex; }
@@ -244,7 +307,7 @@ td input[type="number"], td input[type="text"] {
   max-height: 90vh;
   overflow-y: auto;
   border: 1px solid var(--borde);
-  box-shadow: 0 10px 40px rgba(43, 36, 56, 0.25);
+  box-shadow: 0 12px 40px rgba(30, 26, 42, 0.3), 0 0 20px rgba(255, 46, 136, 0.15);
 }
 
 .modal h2 { margin-top: 0; }
@@ -266,20 +329,42 @@ td input[type="number"], td input[type="text"] {
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.15s ease;
 }
 
-.opcion-pago.activa { border-color: var(--morado); background: var(--morado-suave); color: var(--morado); }
+.opcion-pago.activa {
+  border-color: var(--neon);
+  background: var(--neon-suave);
+  color: var(--neon);
+  box-shadow: 0 0 10px rgba(255, 46, 136, 0.25);
+}
 
-.dato-grande { font-size: 2rem; font-weight: 700; }
+.dato-grande {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(255, 46, 136, 0.3);
+}
 
-/* Caja de cliente elegido */
-.caja-cliente { margin-top: 12px; padding: 12px; background: var(--morado-suave); border-radius: 10px; }
+.caja-cliente {
+  margin-top: 12px;
+  padding: 12px;
+  background: var(--neon-suave);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 46, 136, 0.2);
+}
 
 /* ===== Ticket ===== */
 .ticket { font-size: 1rem; }
 .ticket .linea { display: flex; justify-content: space-between; padding: 4px 0; }
 .ticket hr { border: none; border-top: 1px dashed var(--borde); margin: 12px 0; }
-.ticket .ticket-total { font-size: 1.5rem; font-weight: 700; color: var(--morado); }
+.ticket .ticket-total {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(255, 46, 136, 0.3);
+}
 
 /* ===== Mensajes flotantes ===== */
 #avisos {
@@ -295,16 +380,16 @@ td input[type="number"], td input[type="text"] {
 }
 
 .aviso {
-  background: var(--morado);
+  background: var(--neon);
   color: #fff;
   padding: 14px 26px;
   border-radius: 30px;
   font-size: 1.05rem;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(43, 36, 56, 0.35);
+  box-shadow: 0 4px 20px rgba(255, 46, 136, 0.45);
 }
 
-.aviso.error { background: var(--rojo); }
+.aviso.error { background: var(--rojo); box-shadow: 0 4px 20px rgba(192, 57, 43, 0.4); }
 
 /* ===== Filtros ===== */
 .filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
@@ -316,18 +401,22 @@ td input[type="number"], td input[type="text"] {
   border-radius: 12px;
   font-size: 0.8rem;
   font-weight: 600;
+  font-family: "Rajdhani", sans-serif;
+  letter-spacing: 0.03em;
 }
 
-.tipo-contado { background: #e3f4ec; color: #1b7a52; }
+.tipo-contado { background: #d5f4e6; color: #1b7a52; }
 .tipo-fiado { background: #fbf0d9; color: var(--amarillo); }
-.tipo-mixto { background: var(--morado-suave); color: var(--morado); }
-.tipo-abono { background: #e3f4ec; color: #1b7a52; }
+.tipo-mixto { background: var(--neon-suave); color: var(--neon); }
+.tipo-abono { background: #d5f4e6; color: #1b7a52; }
 .tipo-cancelada { background: #fbe3e0; color: var(--rojo); }
 
-.detalle-venta { background: #faf8fe; }
+.detalle-venta { background: #fbf7fd; }
 
 @media (max-width: 700px) {
   body { font-size: 15px; }
-  .pos-total { font-size: 2.2rem; }
+  .pos-total { font-size: 2.4rem; }
   main { padding: 12px; }
+  header::before { font-size: 2.5rem; opacity: 0.04; }
+  .marca-kanji { display: none; }
 }

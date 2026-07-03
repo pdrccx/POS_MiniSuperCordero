@@ -72,8 +72,7 @@ async function cargar() {
               <span>${dinero(d.importe)}</span>
             </div>`).join('')}
           <div class="suave" style="margin-top:8px;">
-            Atendió: ${escaparHtml(venta.atendio || '—')}
-            ${venta.monto_cobrado > 0 ? ` · Cobrado: ${dinero(venta.monto_cobrado)}` : ''}
+            ${venta.monto_cobrado > 0 ? `Cobrado: ${dinero(venta.monto_cobrado)}` : ''}
             ${venta.monto_fiado > 0 ? ` · Fiado: ${dinero(venta.monto_fiado)}` : ''}
             ${venta.cambio > 0 ? ` · Cambio: ${dinero(venta.cambio)}` : ''}
           </div>

@@ -465,7 +465,7 @@ function mostrarTicket({ venta, detalle, cliente }) {
 
   $('#ticket-contenido').innerHTML = `
     <h2 class="centrado" style="margin:0;">Mini Super Cordero</h2>
-    <p class="centrado suave" style="margin:6px 0;">${fechaBonita(venta.fecha)} · Atendió: ${escaparHtml(venta.atendio || '')}</p>
+    <p class="centrado suave" style="margin:6px 0;">${fechaBonita(venta.fecha)}</p>
     <hr>
     ${lineas}
     <hr>
