@@ -173,6 +173,36 @@ function abrirFormCliente(editar) {
 
 $('#btn-nuevo-cliente').onclick = () => abrirFormCliente(false);
 $('#btn-editar-cliente').onclick = () => abrirFormCliente(true);
+
+$('#btn-desactivar-cliente').onclick = async () => {
+  const ok = await confirmar(
+    `¿Desactivar a <strong>${escaparHtml(clienteActual.nombre)}</strong>? Ya no aparecerá en las listas ni al fiar, pero su historial se conserva y lo puedes reactivar después.`,
+    'Sí, desactivar'
+  );
+  if (!ok) return;
+  try {
+    await api('/api/clientes/' + clienteActual.id, { method: 'PUT', body: { activo: 0 } });
+    aviso('Cliente desactivado');
+    $('#btn-volver').click();
+  } catch (e) {
+    aviso(e.message, true);
+  }
+};
+
+$('#btn-eliminar-cliente').onclick = async () => {
+  const ok = await confirmar(
+    `¿Eliminar a <strong>${escaparHtml(clienteActual.nombre)}</strong> para siempre? Esto no se puede deshacer. Solo se puede si no tiene deudas ni historial.`,
+    'Sí, eliminar'
+  );
+  if (!ok) return;
+  try {
+    await api('/api/clientes/' + clienteActual.id, { method: 'DELETE' });
+    aviso('Cliente eliminado');
+    $('#btn-volver').click();
+  } catch (e) {
+    aviso(e.message, true);
+  }
+};
 $('#btn-cancelar-cliente').onclick = () => $('#modal-cliente').classList.remove('visible');
 
 $('#btn-guardar-cliente').onclick = async () => {

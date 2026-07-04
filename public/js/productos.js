@@ -28,9 +28,10 @@ function pintar() {
       <td>${p.activo ? '<span class="morado">Activo</span>' : '<span class="suave">Inactivo</span>'}</td>
       <td style="white-space:nowrap;">
         <button class="boton boton-chico boton-gris" data-editar="${p.id}">Editar</button>
-        <button class="boton boton-chico ${p.activo ? 'boton-rojo' : 'boton-morado'}" data-toggle="${p.id}">
+        <button class="boton boton-chico ${p.activo ? 'boton-gris' : 'boton-morado'}" data-toggle="${p.id}">
           ${p.activo ? 'Desactivar' : 'Activar'}
         </button>
+        <button class="boton boton-chico boton-rojo" data-eliminar="${p.id}">Eliminar</button>
       </td>
     </tr>`).join('');
 
@@ -50,6 +51,23 @@ function pintar() {
       await api('/api/productos/' + p.id, { method: 'PUT', body: { activo: p.activo ? 0 : 1 } });
       aviso(p.activo ? 'Producto desactivado' : 'Producto activado');
       cargar();
+    };
+  });
+  $$('[data-eliminar]', lista).forEach((b) => {
+    b.onclick = async () => {
+      const p = productos.find((x) => x.id === Number(b.dataset.eliminar));
+      const ok = await confirmar(
+        `¿Eliminar <strong>${escaparHtml(p.nombre)}</strong> para siempre? Esto no se puede deshacer.`,
+        'Sí, eliminar'
+      );
+      if (!ok) return;
+      try {
+        await api('/api/productos/' + p.id, { method: 'DELETE' });
+        aviso('Producto eliminado');
+        cargar();
+      } catch (e) {
+        aviso(e.message, true);
+      }
     };
   });
 }

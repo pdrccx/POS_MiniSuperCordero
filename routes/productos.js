@@ -76,4 +76,25 @@ router.put('/:id', (req, res) => {
   }
 });
 
+// Eliminar producto. Solo se puede si nunca se ha vendido;
+// si ya tiene ventas, se desactiva para conservar el historial.
+router.delete('/:id', (req, res) => {
+  const producto = db.prepare('SELECT * FROM productos WHERE id = ?').get(req.params.id);
+  if (!producto) return res.status(404).json({ error: 'Producto no encontrado' });
+
+  const ventas = db
+    .prepare('SELECT COUNT(*) AS n FROM detalle_ventas WHERE producto_id = ?')
+    .get(req.params.id).n;
+
+  if (ventas > 0) {
+    return res.status(400).json({
+      error: 'Este producto ya tiene ventas registradas. Mejor desactívalo para no perder el historial.',
+      tiene_historial: true,
+    });
+  }
+
+  db.prepare('DELETE FROM productos WHERE id = ?').run(req.params.id);
+  res.json({ ok: true });
+});
+
 module.exports = router;

@@ -94,4 +94,32 @@ router.post('/:id/abono', (req, res) => {
   res.json({ ok: true, deuda_actual: nuevaDeuda, pagado_completo: nuevaDeuda === 0 });
 });
 
+// Eliminar cliente. Solo se puede si no tiene deuda ni historial;
+// si ya tiene movimientos o ventas, se desactiva para conservar el historial.
+router.delete('/:id', (req, res) => {
+  const cliente = db.prepare('SELECT * FROM clientes WHERE id = ?').get(req.params.id);
+  if (!cliente) return res.status(404).json({ error: 'Cliente no encontrado' });
+
+  if (cliente.deuda_actual > 0) {
+    return res.status(400).json({ error: 'Este cliente todavía debe ' + cliente.deuda_actual.toFixed(2) + '. No se puede eliminar.' });
+  }
+
+  const movimientos = db
+    .prepare('SELECT COUNT(*) AS n FROM movimientos_deuda WHERE cliente_id = ?')
+    .get(req.params.id).n;
+  const ventas = db
+    .prepare('SELECT COUNT(*) AS n FROM ventas WHERE cliente_id = ?')
+    .get(req.params.id).n;
+
+  if (movimientos > 0 || ventas > 0) {
+    return res.status(400).json({
+      error: 'Este cliente ya tiene historial. Mejor desactívalo para no perder sus registros.',
+      tiene_historial: true,
+    });
+  }
+
+  db.prepare('DELETE FROM clientes WHERE id = ?').run(req.params.id);
+  res.json({ ok: true });
+});
+
 module.exports = router;
