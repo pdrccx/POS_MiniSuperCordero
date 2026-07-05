@@ -112,8 +112,22 @@ $('#btn-guardar-producto').onclick = async () => {
   }
 };
 
+// Mayúsculas automáticas en el código del producto mientras se escribe
+$('#campo-codigo').addEventListener('input', (e) => {
+  const inicio = e.target.selectionStart;
+  const fin = e.target.selectionEnd;
+  e.target.value = e.target.value.toUpperCase();
+  e.target.setSelectionRange(inicio, fin);
+});
+
+// Guardar con Enter (excepto si el foco está en el <select> de tipo, donde Enter solo confirma la opción)
 modalProducto.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') modalProducto.classList.remove('visible');
+  if (e.key === 'Escape') {
+    modalProducto.classList.remove('visible');
+  } else if (e.key === 'Enter' && e.target.tagName !== 'SELECT') {
+    e.preventDefault();
+    $('#btn-guardar-producto').click();
+  }
 });
 
 let temporizador = null;
@@ -123,3 +137,11 @@ $('#buscar-producto').addEventListener('input', () => {
 });
 
 cargar();
+
+// Mayúsculas automáticas en el nombre del producto mientras se escribe
+$('#campo-nombre').addEventListener('input', (e) => {
+  const inicio = e.target.selectionStart;
+  const fin = e.target.selectionEnd;
+  e.target.value = e.target.value.toUpperCase();
+  e.target.setSelectionRange(inicio, fin);
+});
