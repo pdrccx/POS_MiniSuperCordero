@@ -400,36 +400,89 @@ $('#btn-pago-exacto').onclick = () => {
   validarCobro();
 };
 
-// --- Buscador de cliente ---
+// --- Combo de clientes ---
+// Escribes y filtra; si el nombre no existe, ahí mismo sale la opción de registrarlo.
 let temporizadorCliente = null;
+let sugerenciasCli = [];
+let resaltadaCli = -1;
+let opcionNuevaVisible = false;
+
+async function cargarSugerenciasCliente() {
+  const texto = $('#buscar-cliente').value.trim();
+  try {
+    sugerenciasCli = (await api('/api/clientes' + (texto ? '?buscar=' + encodeURIComponent(texto) : ''))).slice(0, 8);
+  } catch {
+    sugerenciasCli = [];
+  }
+  resaltadaCli = sugerenciasCli.length ? 0 : -1;
+  pintarSugerenciasCliente();
+}
+
+function pintarSugerenciasCliente() {
+  const caja = $('#sugerencias-cliente');
+  const texto = $('#buscar-cliente').value.trim();
+  const hayExacto = sugerenciasCli.some((c) => c.nombre.toUpperCase() === texto.toUpperCase());
+  opcionNuevaVisible = texto.length > 0 && !hayExacto;
+
+  let html = sugerenciasCli.map((c, i) => `
+    <div class="sugerencia ${i === resaltadaCli ? 'resaltada' : ''}" data-i="${i}">
+      <span>${escaparHtml(c.nombre)}</span>
+      <span class="suave">${c.deuda_actual > 0 ? 'debe ' + dinero(c.deuda_actual) : 'al corriente'}</span>
+    </div>`).join('');
+
+  if (opcionNuevaVisible) {
+    const idxNueva = sugerenciasCli.length;
+    html += `
+      <div class="sugerencia ${idxNueva === resaltadaCli ? 'resaltada' : ''}" data-nuevo="1">
+        <span>➕ Registrar "<strong>${escaparHtml(texto)}</strong>" como cliente nuevo</span>
+      </div>`;
+  }
+
+  if (!html) { caja.classList.remove('visible'); return; }
+  caja.innerHTML = html;
+  caja.classList.add('visible');
+
+  $$('.sugerencia[data-i]', caja).forEach((el) => {
+    el.onclick = () => elegirCliente(sugerenciasCli[Number(el.dataset.i)]);
+  });
+  const nueva = caja.querySelector('[data-nuevo]');
+  if (nueva) nueva.onclick = () => abrirClienteNuevo(texto);
+}
 
 $('#buscar-cliente').addEventListener('input', () => {
   clearTimeout(temporizadorCliente);
   clienteElegido = null;
   $('#cliente-elegido').hidden = true;
   validarCobro();
-  const texto = $('#buscar-cliente').value.trim();
-  if (!texto) { $('#sugerencias-cliente').classList.remove('visible'); return; }
-  temporizadorCliente = setTimeout(async () => {
-    try {
-      const clientes = (await api('/api/clientes?buscar=' + encodeURIComponent(texto))).slice(0, 8);
-      const caja = $('#sugerencias-cliente');
-      if (!clientes.length) {
-        caja.innerHTML = '<div class="sugerencia suave">No se encontró. Puedes registrarlo abajo.</div>';
-        caja.classList.add('visible');
-        return;
-      }
-      caja.innerHTML = clientes.map((c, i) => `
-        <div class="sugerencia" data-i="${i}">
-          <span>${escaparHtml(c.nombre)}</span>
-          <span class="suave">debe ${dinero(c.deuda_actual)}</span>
-        </div>`).join('');
-      caja.classList.add('visible');
-      $$('.sugerencia[data-i]', caja).forEach((el) => {
-        el.onclick = () => elegirCliente(clientes[Number(el.dataset.i)]);
-      });
-    } catch { /* nada */ }
-  }, 150);
+  temporizadorCliente = setTimeout(cargarSugerenciasCliente, 150);
+});
+
+// Al entrar al campo se muestra la lista completa, como un combo
+$('#buscar-cliente').addEventListener('focus', cargarSugerenciasCliente);
+
+$('#buscar-cliente').addEventListener('keydown', (e) => {
+  const totalOpciones = sugerenciasCli.length + (opcionNuevaVisible ? 1 : 0);
+
+  if (e.key === 'ArrowDown' && totalOpciones) {
+    e.preventDefault();
+    resaltadaCli = (resaltadaCli + 1) % totalOpciones;
+    pintarSugerenciasCliente();
+  } else if (e.key === 'ArrowUp' && totalOpciones) {
+    e.preventDefault();
+    resaltadaCli = (resaltadaCli - 1 + totalOpciones) % totalOpciones;
+    pintarSugerenciasCliente();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    e.stopPropagation(); // que no confirme la venta por accidente
+    const texto = $('#buscar-cliente').value.trim();
+    if (resaltadaCli >= 0 && resaltadaCli < sugerenciasCli.length) {
+      elegirCliente(sugerenciasCli[resaltadaCli]);
+    } else if (opcionNuevaVisible && resaltadaCli === sugerenciasCli.length) {
+      abrirClienteNuevo(texto);
+    } else if (texto) {
+      abrirClienteNuevo(texto);
+    }
+  }
 });
 
 function elegirCliente(cliente) {
@@ -444,14 +497,19 @@ function elegirCliente(cliente) {
   validarCobro();
 }
 
-$('#btn-cliente-nuevo').onclick = () => {
+// Abre el mini-formulario con el nombre ya puesto; solo falta el teléfono (opcional)
+function abrirClienteNuevo(nombre) {
   usandoClienteNuevo = true;
   clienteElegido = null;
   $('#cliente-elegido').hidden = true;
+  $('#sugerencias-cliente').classList.remove('visible');
   $('#form-cliente-nuevo').hidden = false;
-  $('#nuevo-nombre').focus();
+  $('#nuevo-nombre').value = nombre || '';
+  ($('#nuevo-nombre').value ? $('#nuevo-telefono') : $('#nuevo-nombre')).focus();
   validarCobro();
-};
+}
+
+$('#btn-cliente-nuevo').onclick = () => abrirClienteNuevo($('#buscar-cliente').value.trim());
 
 // --- Confirmar venta ---
 $('#btn-confirmar-venta').onclick = async () => {
