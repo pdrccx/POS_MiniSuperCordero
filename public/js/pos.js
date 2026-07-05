@@ -180,7 +180,71 @@ buscador.addEventListener('keydown', async (e) => {
       return agregarProducto(producto);
     } catch { /* no hay código exacto, probamos sugerencia */ }
     if (resaltada >= 0 && sugerencias[resaltada]) return agregarProducto(sugerencias[resaltada]);
-    aviso('Producto no encontrado', true);
+    abrirRegistroRapido(texto);
+  }
+});
+
+// ============ Registro rápido de producto ============
+// Se abre cuando se escanea o escribe un código que no existe en el catálogo.
+
+const modalRapido = $('#modal-producto-rapido');
+
+function abrirRegistroRapido(codigo) {
+  $('#rapido-codigo').value = codigo.toUpperCase();
+  $('#rapido-nombre').value = '';
+  $('#rapido-tipo').value = 'normal';
+  $('#rapido-precio').value = '';
+  modalRapido.classList.add('visible');
+  $('#rapido-nombre').focus();
+}
+
+function cerrarRegistroRapido() {
+  modalRapido.classList.remove('visible');
+  buscador.focus();
+}
+
+$('#btn-cancelar-rapido').onclick = cerrarRegistroRapido;
+
+$('#btn-guardar-rapido').onclick = async () => {
+  const datos = {
+    codigo: $('#rapido-codigo').value.trim(),
+    nombre: $('#rapido-nombre').value.trim(),
+    tipo: $('#rapido-tipo').value,
+    precio: $('#rapido-precio').value === '' ? null : Number($('#rapido-precio').value),
+  };
+  if (!datos.codigo || !datos.nombre) return aviso('Falta el código o el nombre', true);
+  if (datos.tipo !== 'pesable' && datos.precio == null) {
+    return aviso('Los productos que no son pesables necesitan precio', true);
+  }
+  try {
+    const producto = await api('/api/productos', { method: 'POST', body: datos });
+    modalRapido.classList.remove('visible');
+    aviso('Producto registrado');
+    agregarProducto(producto); // cae directo al carrito
+  } catch (e) {
+    aviso(e.message, true);
+  }
+};
+
+// Mayúsculas automáticas en código y nombre, igual que en el catálogo
+['#rapido-codigo', '#rapido-nombre'].forEach((sel) => {
+  $(sel).addEventListener('input', (e) => {
+    const inicio = e.target.selectionStart;
+    const fin = e.target.selectionEnd;
+    e.target.value = e.target.value.toUpperCase();
+    e.target.setSelectionRange(inicio, fin);
+  });
+});
+
+// Enter guarda (excepto en el select de tipo), Escape cancela
+modalRapido.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    e.stopPropagation();
+    cerrarRegistroRapido();
+  } else if (e.key === 'Enter' && e.target.tagName !== 'SELECT') {
+    e.preventDefault();
+    e.stopPropagation();
+    $('#btn-guardar-rapido').click();
   }
 });
 
