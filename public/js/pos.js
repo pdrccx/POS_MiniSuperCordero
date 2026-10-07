@@ -123,6 +123,7 @@ function agregarProducto(producto) {
 }
 
 function limpiarBuscador() {
+  clearTimeout(temporizadorBusqueda); // que una búsqueda pendiente no reviva sugerencias viejas
   buscador.value = '';
   cajaSugerencias.classList.remove('visible');
   sugerencias = [];
@@ -172,6 +173,7 @@ buscador.addEventListener('keydown', async (e) => {
     const texto = buscador.value.trim();
     if (!texto) return; // lo maneja la lógica global (abrir cobro)
     e.preventDefault();
+    e.stopPropagation(); // este Enter agrega un producto; que no llegue a abrir el cobro
     // Primero: código exacto
     const porCodigo = sugerencias.find((p) => p.codigo.toUpperCase() === texto.toUpperCase());
     if (porCodigo) return agregarProducto(porCodigo);
